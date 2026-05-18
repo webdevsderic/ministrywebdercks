@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grace Light Ministry</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6fb;
+      color: #222;
+      transition: 0.4s ease;
+    }
+
+    body.dark {
+      background: #111827;
+      color: #fff;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 8%;
+    }
+
+    .logo {
+      color: gold;
+      font-size: 1.7rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: gold;
+    }
+
+    .menu-toggle {
+      display: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 2rem;
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      background: gold;
+      color: black;
+      padding: 0.9rem 1.8rem;
+      border: none;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: white;
+      transform: translateY(-3px);
+    }
+
+    section {
+      padding: 6rem 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: #0d3b66;
+    }
+
+    body.dark .section-title {
+      color: gold;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: 0.4s;
+    }
+
+    body.dark .card {
+      background: #1f2937;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card i {
+      font-size: 2rem;
+      color: gold;
+      margin-bottom: 1rem;
+    }
+
+    .announcement {
+      border-left: 6px solid gold;
+      position: relative;
+    }
+
+    .announcement .date {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: gold;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 15px;
+      transition: 0.4s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    input, textarea {
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    footer {
+      background: #0d1b2a;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .socials {
+      margin-top: 1rem;
+    }
+
+    .socials i {
+      margin: 0 10px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .socials i:hover {
+      color: gold;
+    }
+
+    .dark-toggle {
+      background: gold;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .scroll-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: gold;
+      color: black;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      font-size: 1.3rem;
+      z-index: 1000;
+    }
+
+    .faq-item {
+      margin-bottom: 1rem;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    body.dark .faq-item {
+      background: #1f2937;
+    }
+
+    .faq-question {
+      padding: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .faq-answer {
+      padding: 1rem;
+      display: none;
+    }
+
+    @media(max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        right: -100%;
+        flex-direction: column;
+        background: #111;
+        width: 250px;
+        padding: 2rem;
+        transition: 0.4s;
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Grace Light Ministry</div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#sermons">Sermons</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#announcements">Announcements</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="dark-toggle" id="darkToggle">Dark Mode</button>
+
+    <div class="menu-toggle" id="menuToggle">
+      <i class="fas fa-bars"></i>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Welcome to Grace Light Ministry</h1>
+    <p>Spreading Faith, Hope, Love, and the Word of God to the World.</p>
+    <a href="#about" class="btn">Learn More</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Our Ministry</h2>
+
+  <div class="cards">
+    <div class="card">
+      <i class="fas fa-cross"></i>
+      <h3>Our Mission</h3>
+      <p>To transform lives through worship, prayer, discipleship, and community outreach.</p>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-book-bible"></i>
+      <h3>Our Vision</h3>
+      <p>Building a strong Christ-centered generation filled with faith and purpose.</p>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-hands-praying"></i>
+      <h3>Prayer & Worship</h3>
+      <p>Experience powerful worship services and spiritual growth every week.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sermons">
+  <h2 class="section-title">Latest Sermons</h2>
+
+  <div class="cards">
+    <div class="card">
+      <i class="fas fa-video"></i>
+      <h3>Walking in Faith</h3>
+      <p>Discover how to trust God in every season of life.</p>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-microphone"></i>
+      <h3>The Power of Prayer</h3>
+      <p>Learn how prayer strengthens your spiritual life.</p>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-bible"></i>
+      <h3>Living by Grace</h3>
+      <p>Understanding God’s grace and mercy in daily life.</p>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <h2 class="section-title">Upcoming Events</h2>
+
+  <div class="cards">
+    <div class="card">
+      <i class="fas fa-calendar"></i>
+      <h3>Youth Conference</h3>
+      <p>Saturday 10:00 AM - Worship, teachings, and fellowship.</p>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-church"></i>
+      <h3>Sunday Worship</h3>
+      <p>Join us every Sunday for powerful worship experiences.</p>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-users"></i>
+      <h3>Community Outreach</h3>
+      <p>Helping communities through charity and evangelism.</p>
+    </div>
+  </div>
+</section>
+
+<section id="announcements">
+  <h2 class="section-title">Church Announcements</h2>
+
+  <div class="cards">
+    <div class="card announcement">
+      <span class="date">May 18</span>
+      <i class="fas fa-bullhorn"></i>
+      <h3>Prayer Night Update</h3>
+      <p>Friday prayer service begins at 7 PM. Invite your friends and family.</p>
+    </div>
+
+    <div class="card announcement">
+      <span class="date">May 20</span>
+      <i class="fas fa-bell"></i>
+      <h3>Youth Camp Registration</h3>
+      <p>Youth camp registration is now open. Visit the church office.</p>
+    </div>
+
+    <div class="card announcement">
+      <span class="date">May 25</span>
+      <i class="fas fa-star"></i>
+      <h3>Special Worship Service</h3>
+      <p>Join us for a special worship and healing service this Sunday.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2 class="section-title">Church Gallery</h2>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1519491050282-cf00c82424b4?q=80&w=1200&auto=format&fit=crop" alt="Gallery">
+    <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=1200&auto=format&fit=crop" alt="Gallery">
+    <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?q=80&w=1200&auto=format&fit=crop" alt="Gallery">
+    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1200&auto=format&fit=crop" alt="Gallery">
+  </div>
+</section>
+
+<section id="faq">
+  <h2 class="section-title">Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <div class="faq-question">What time are Sunday services?</div>
+    <div class="faq-answer">Our Sunday worship services begin at 9:00 AM.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Do you have youth programs?</div>
+    <div class="faq-answer">Yes, we have youth fellowships and mentorship programs every weekend.</div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact Us</h2>
+
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="5" placeholder="Your Message"></textarea>
+    <button class="btn">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  <h3>Grace Light Ministry</h3>
+  <p>Faith • Hope • Love</p>
+
+  <div class="socials">
+    <i class="fab fa-facebook"></i>
+    <i class="fab fa-instagram"></i>
+    <i class="fab fa-youtube"></i>
+    <i class="fab fa-twitter"></i>
+  </div>
+</footer>
+
+<div class="scroll-top" id="scrollTop">
+  <i class="fas fa-arrow-up"></i>
+</div>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+
+  const darkToggle = document.getElementById('darkToggle');
+
+  darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+  });
+
+  const scrollTop = document.getElementById('scrollTop');
+
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 300) {
+      scrollTop.style.display = 'flex';
+    } else {
+      scrollTop.style.display = 'none';
+    }
+  });
+
+  scrollTop.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+
+  const faqQuestions = document.querySelectorAll('.faq-question');
+
+  faqQuestions.forEach(question => {
+    question.addEventListener('click', () => {
+      const answer = question.nextElementSibling;
+
+      if(answer.style.display === 'block') {
+        answer.style.display = 'none';
+      } else {
+        answer.style.display = 'block';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
